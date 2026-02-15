@@ -42,3 +42,31 @@ if __name__ == "__main__":
     create_expense_file()
     add_expense('2024-02-15', 'Food', 25.50, 'Lunch')
     print("Done!")
+
+
+def get_all_expenses(filepath='data/expenses.csv'):
+    """ Read all expenses from CSV file """
+    expenses = []
+
+    try:
+        with open(filepath, 'r') as file:
+            reader = csv.DictReader(file)
+            for row in reader:
+                expenses.append(row)
+            return expenses
+    except FileNotFoundError:
+        return []
+
+
+def calculate_total(filepath='data/expenses.csv'):
+    """ Calculate total spending across all expenses """
+    expenses = get_all_expenses(filepath)
+
+    total = 0
+
+    for expense in expenses:
+        total += float(expense['amount'])
+
+
+        return total
+

@@ -14,7 +14,8 @@ def display_menu():
     print("="*50)
     print("1. Add Expense")
     print("2. View All Expenses")
-    print("3. Exit")
+    print("3. View Total Spending")
+    print("4. Exit")
     print("-"*50)
 
 
@@ -61,6 +62,12 @@ def view_expenses():
         print("No expense file found. Add an expense first!")
 
 
+def view_total():
+    """ Display Total Spending """
+    total = data_handler.calculate_total()
+    print(f"\n💰 TOTAL SPENDING: ${total:.2f}")
+
+
 def main():
     """Main program loop"""
     # Create file if it doesn't exist
@@ -76,10 +83,12 @@ def main():
         elif choice == '2':
             view_expenses()
         elif choice == '3':
+            view_total()
+        elif choice == '4':
             print("\nGoodbye! Thanks for using Expense Tracker!")
             break
         else:
-            print("\n✗ Invalid choice. Please enter 1, 2, or 3.")
+            print("\n✗ Invalid choice. Please enter 1-4.")
 
 
 if __name__ == "__main__":
